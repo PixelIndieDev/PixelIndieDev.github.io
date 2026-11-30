@@ -35,7 +35,7 @@ Male
 The Netherlands
 
 ## What is your favorite music genre?
-PixelIndieDev listen to most genres. He doesn't really have a preference. It depends on the mood of that moment. He can listen to pop, rock, electronic, classic, alternative, hip-hop, and more. He only doesn't like music genres similar to carnival music. He also doesn't like any Dutch music. He, of course, also doesn't like AI generated music.
+PixelIndieDev listen to most genres. He doesn't really have a preference. It depends on the mood of that moment. He can listen to pop, rock, electronic, classic, alternative, hip-hop, metal, and more. He only doesn't like music genres similar to carnival music. He also doesn't like any Dutch music. He, of course, also doesn't like AI generated music.
 
 ## What is a Null Stack Developer?
 Yes
