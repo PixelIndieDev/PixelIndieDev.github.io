@@ -144,11 +144,12 @@ li {
 li span {
     display: inline-block;
     vertical-align: top;
+    transform-origin: left center;
     transition: transform 0.2s ease;
 }
 
 li:hover span {
-    transform: translateX(0.5em) scale(1.1);
+    transform: translateX(0.14em) scale(1.1);
 }
 
 .stats {
