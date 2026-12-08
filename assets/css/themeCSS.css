@@ -1,0 +1,124 @@
+@font-face {
+	font-family: 'Rajdhani';
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url('../fonts/Rajdhani-Regular.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Rajdhani';
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url('../fonts/Rajdhani-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Rajdhani';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('../fonts/Rajdhani-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Nunito';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../fonts/Nunito-Variable.woff2') format('woff2');
+}
+
+.themedMenu {
+	font-size-adjust: from-font;
+	line-height: 1.2;
+}
+
+.themedMenu > * {
+	font-family: var(--themeFont);
+}
+
+.themedMenu::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: linear-gradient(180deg, #1d1599 0%, #2a4fb6 55%, #3472c4 80%, #45afe2 100%);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity var(--themeFadeTime) ease;
+}
+
+.themeSims .themedMenu::before {
+	opacity: 1;
+}
+
+.themeSims .themedMenu h1 {
+	font-variant-caps: small-caps;
+}
+
+.themedMenu li {
+	transition: color var(--themeFadeTime) ease;
+}
+
+.themeCyberpunk {
+	--themeFont: 'Rajdhani', system-ui, sans-serif;
+	--themeTextColor: #fcee0a;
+	--themeButtonTextColor: #fcee0a;
+	--themeMenuBackground: rgba(13,10,20,0.75);
+	--themeButtonBackground: #1d1a24;
+	--themeButtonHoverBackground: #2e2a38;
+	--themeButtonActiveBackground: #0b0910;
+	--themeButtonDepthColor: transparent;
+}
+
+.themeSGTRM {
+	--themeFont: sans-serif;
+	--themeTextColor: #ecd4ff;
+	--themeButtonTextColor: #ecd4ff;
+	--themeMenuBackground: rgba(30,16,52,0.75);
+	--themeButtonBackground: #3a2459;
+	--themeButtonHoverBackground: #4c3073;
+	--themeButtonActiveBackground: #24163a;
+	--themeButtonDepthColor: #b06ad9;
+}
+
+.themeSims {
+	--themeFont: 'Nunito', system-ui, sans-serif;
+	--themeTextColor: #ffffff;
+	--themeMenuBackground: rgba(29,21,153,0.6);
+	--themeButtonTextColor: #190997;
+	--themeButtonBackground: #f8f8f8;
+	--themeButtonHoverBackground: #ffffff;
+	--themeButtonActiveBackground: #dde8f6;
+	--themeButtonDepthColor: #2750a0;
+}
+
+.themeCyberpunk li {
+	list-style-image: url('../images/ui/cyberpunk_ul.svg');
+}
+
+.themeCyberpunk .themedMenu > .slideInto > a::before {
+	box-shadow: none;
+}
+
+.themeSGTRM li:nth-child(3n+1) {
+	color: #c8e088;
+	list-style-image: url('../images/ui/SGTRM_green_ul.svg');
+}
+
+.themeSGTRM li:nth-child(3n+2) {
+	color: #e88098;
+	list-style-image: url('../images/ui/SGTRM_red_ul.svg');
+}
+
+.themeSGTRM li:nth-child(3n) {
+	color: #a0bcf8;
+	list-style-image: url('../images/ui/SGTRM_blue_ul.svg');
+}
+
+.themeSims li {
+	list-style-image: url('../images/ui/sims_ul.svg');
+}

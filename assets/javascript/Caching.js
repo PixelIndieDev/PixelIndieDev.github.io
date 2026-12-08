@@ -14,10 +14,12 @@ const PRECACHE_ASSETS = [
     '/assets/css/mainCSS.css',
     '/assets/css/piggyCSS.css',
     '/assets/css/backgroundEffects.css',
+    '/assets/css/themeCSS.css',
     '/assets/javascript/MainScript.js',
     '/assets/javascript/Piggy.js',
     '/assets/javascript/GithubStats.js',
     '/assets/javascript/backgroundEffects.js',
+    '/assets/javascript/ThemeSwitcher.js',
     '/assets/favicon/favicon.svg',
     '/assets/favicon/favicon-96x96.png',
 ];

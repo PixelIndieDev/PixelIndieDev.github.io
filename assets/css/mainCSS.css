@@ -8,6 +8,24 @@
 	text-decoration:none;
 }
 
+:root {
+	--themeFont: system-ui, sans-serif;
+	--themeTextColor: #3e8c88;
+	--themeMenuBackground: rgba(255,255,255,0.2);
+	--themeButtonTextColor: #3e8c88;
+	--themeButtonBackground: #c9f9f8;
+	--themeButtonHoverBackground: #15BCB9;
+	--themeButtonActiveBackground: #116460;
+	--themeButtonDepthColor: #109391;
+	--themeFadeTime: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--themeFadeTime: 0s;
+	}
+}
+
 body {
 	background: linear-gradient(135deg, #C9F9F8 0%, #A4F9F8 100%);
 	display: flex;
@@ -63,12 +81,13 @@ body {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	color: #3e8c88;
+	color: var(--themeTextColor);
 
-	background: rgba(255,255,255,0.2);
+	background: var(--themeMenuBackground);
 	box-shadow: 2vw 2vw 4vw -0.6vw rgba(0,0,0,0.2);
 	backdrop-filter: blur(0.5vw);
 	border-radius: 1vw;
+	transition: color var(--themeFadeTime) ease, background var(--themeFadeTime) ease;
 
 	z-index: 500;
 }
@@ -133,6 +152,7 @@ h2:hover {
 ul {
 	font-size: 1.2vw;
 	padding-bottom: 5vh;
+	width: 8.5em;
 }
 
 li {
@@ -146,6 +166,7 @@ li span {
     vertical-align: top;
     transform-origin: left center;
     transition: transform 0.2s ease;
+	white-space: nowrap;
 }
 
 li:hover span {
@@ -231,16 +252,16 @@ li:hover span {
 
 	font-weight: 600;
 	user-select: none;
-	color: #3e8c88;
+	color: var(--themeButtonTextColor);
 	text-transform: uppercase;
 	padding: 0.9vw 1.4vw;
-	background: #c9f9f8;
-	border: var(--btnBorder) solid #3e8c88;
+	background: var(--themeButtonBackground);
+	border: var(--btnBorder) solid var(--themeButtonTextColor);
 	border-radius: 0.5vw;
 	-webkit-transform-style: preserve-3d;
 	transform-style: preserve-3d;
-	-webkit-transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
-	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1);
+	-webkit-transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), color var(--themeFadeTime) ease, border-color var(--themeFadeTime) ease;
+	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), color var(--themeFadeTime) ease, border-color var(--themeFadeTime) ease;
 }
 
 .menu > .slideInto > a::before,
@@ -253,19 +274,19 @@ li:hover span {
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background: #109391;
+	background: var(--themeButtonDepthColor);
 	border-radius: inherit;
 	-webkit-box-shadow: 0 0 0 var(--btnShadowBorder) #00000050, 0 var(--btnShadow) 0 var(--btnShadowBorder) #00000010;
 	box-shadow: 0 0 0 var(--btnShadowBorder) #00000050, 0 var(--btnShadow) 0 var(--btnShadowBorder) #00000010;
 	-webkit-transform: translate3d(0, var(--btnDepth), -1vw);
 	transform: translate3d(0, var(--btnDepth), -1vw);
-	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1);
+	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), background var(--themeFadeTime) ease;
 }
 
 @media (hover: hover) {
 	.menu > .slideInto > a:hover,
 	.backbuttonError:hover {
-		background: #15BCB9;
+		background: var(--themeButtonHoverBackground);
 		-webkit-transform: translate(0, calc(var(--btnDepth) * 0.25));
 		transform: translate(0, calc(var(--btnDepth) * 0.25));
 	}
@@ -281,7 +302,7 @@ li:hover span {
 
 .menu > .slideInto > a:active,
 .backbuttonError:active {
-	background: #116460;
+	background: var(--themeButtonActiveBackground);
 	-webkit-transform: translate(0, calc(var(--btnDepth) * 1.17));
 	transform: translate(0, calc(var(--btnDepth) * 1.17));
 }
@@ -357,11 +378,13 @@ li:hover span {
 }
 
 @media (max-aspect-ratio: 1500/1300) {
+	:root {
+		--themeMenuBackground: rgba(255,255,255,0.3);
+	}
 	body {
 		flex-direction: column;
 	}
 	.menu {
-		background: rgba(255,255,255,0.3);
 		min-height: 60vh;
 		width: 80vw;
 		backdrop-filter: blur(1vw);
