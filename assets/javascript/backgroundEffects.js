@@ -1,4 +1,18 @@
 window.recallTriggers_backgroundEffects = function() {
+        const bindToggle = (triggerSelector, targetSelector, shadowClass) => {
+        const trigger = document.querySelector(triggerSelector);
+        if (!trigger) return;
+        const setState = on => {
+            document.querySelectorAll(targetSelector).forEach(a => a.classList.toggle("appearOnScreen", on));
+            if (shadowClass) document.querySelector(".piggy")?.classList.toggle(shadowClass, on);
+        };
+        trigger.addEventListener("mouseenter", () => setState(true));
+        trigger.addEventListener("mouseleave", () => setState(false));
+    };
+
+    bindToggle(".Trigger_bg_sims", ".sims, .sims-wrapper", "simsShadow");
+    bindToggle(".Trigger_bg_SGTRM", ".SGTRM");
+
     const TriggerCyberpunk = document.querySelector(".Trigger_bg_cyberpunk");
     if (TriggerCyberpunk) {
         TriggerCyberpunk.addEventListener("mouseenter", () => {
@@ -15,26 +29,6 @@ window.recallTriggers_backgroundEffects = function() {
                 a.classList.remove("appearOnScreen");
             });
             document.querySelector(".piggy")?.classList.remove("cyberpunkShadow");
-        })
-    }
-
-    const TriggerSims = document.querySelector(".Trigger_bg_sims");
-    if (TriggerSims) {
-        TriggerSims.addEventListener("mouseenter", () => {
-            //otherwise stale elements
-            const simsElements = document.querySelectorAll(".sims, .sims-wrapper");
-            simsElements.forEach(a => {
-                a.classList.add("appearOnScreen");
-            });
-            document.querySelector(".piggy")?.classList.add("simsShadow");
-        });
-
-        TriggerSims.addEventListener('mouseleave', () => {
-            const simsElements = document.querySelectorAll(".sims, .sims-wrapper");
-            simsElements.forEach(a => {
-                a.classList.remove("appearOnScreen");
-            });
-            document.querySelector(".piggy")?.classList.remove("simsShadow");
         })
     }
 

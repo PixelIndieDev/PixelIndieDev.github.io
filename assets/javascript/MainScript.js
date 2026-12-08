@@ -220,7 +220,7 @@ function navigateTo(url) {
 
             const oldMenuHeight = MenuResizer.measure();
             document.querySelector('.content').replaceWith(newContent);
-+           MenuResizer.animateFrom(oldMenuHeight);
+            MenuResizer.animateFrom(oldMenuHeight);
             document.title = doc.title;
             history.pushState({}, '', url);
 

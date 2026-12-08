@@ -143,6 +143,7 @@ li {
 
 li span {
     display: inline-block;
+    vertical-align: top;
     transition: transform 0.2s ease;
 }
 
