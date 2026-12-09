@@ -9,6 +9,7 @@ const ReferenceMangler = require('./ReferenceMangler');
 const AssetVersioner = require('./AssetVersioner');
 const SvgMinifier = require('./SvgMinifier');
 const CyberpunkTextInjector = require('./CyberpunkTextInjector');
+const CssAssetReferencer = require('./CssAssetReferencer');
 const MarkdownGenerator = require('../scripts/generateMarkdown');
 const { walk, escapeRegex } = require('./files');
 
@@ -94,12 +95,13 @@ function reportSizes() {
   const jsFiles = walk(srcDir, ['.js'], ignoreList);
   const htmlText = htmlFiles.map(f => fs.readFileSync(f, 'utf8')).join('\n');
   const usageText = htmlText + '\n' + jsFiles.map(f => fs.readFileSync(f, 'utf8')).join('\n');
-  const cyberpunkText = new CyberpunkTextInjector({ sentencesFile: path.join(__dirname, 'cyberpunkSentences.txt') });
-  const css = new CssProcessor({ targets, safelist: SAFELIST, ignoreList, preprocessors: [cyberpunkText] });
-  const classMap = css.process(srcDir, distDir, usageText, collectReservedNames(htmlText));
-  const mangler = new ReferenceMangler(classMap);
   const versioner = new AssetVersioner(BUILD_ID);
   const svgMinifier = new SvgMinifier();
+  const cyberpunkText = new CyberpunkTextInjector({ sentencesFile: path.join(__dirname, 'cyberpunkSentences.txt') });
+  const cssAssets = new CssAssetReferencer(versioner, svgMinifier);
+  const css = new CssProcessor({ targets, safelist: SAFELIST, ignoreList, preprocessors: [cyberpunkText, cssAssets] });
+  const classMap = css.process(srcDir, distDir, usageText, collectReservedNames(htmlText));
+  const mangler = new ReferenceMangler(classMap);
 
   for (const src of walk(srcDir, null, ignoreList)) {
     const dist = path.join(distDir, path.relative(srcDir, src));

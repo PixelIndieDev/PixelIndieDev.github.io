@@ -25,14 +25,6 @@
 		content="PixelIndieDev's favorite games - from the action role-playing Cyberpunk 2077 to the life simulation The Sims 4." />
 	<meta name="twitter:image" content="https://pixelindiedev.github.io/assets/favicon/favicon-96x96.png" />
 
-	<script>
-		if ('serviceWorker' in navigator) {
-			window.addEventListener('load', () => {
-				navigator.serviceWorker.register('/assets/javascript/Caching.js').catch(() => { });
-			});
-		}
-	</script>
-
 	<link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
 	<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
 	<link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
@@ -42,23 +34,17 @@
 	<link rel="manifest" href="/assets/favicon/site.webmanifest" />
 
 	<!-- Preload -->
-	<!-- piggy cartoon anim parts -->
-	<link rel="preload" as="image" href="assets/images/Piggy_Full.svg" type="image/svg+xml">
-	<!-- social icons -->
-	<link rel="preload" as="image" href="assets/images/socials/social_icons.svg" type="image/svg+xml">
-	<!-- ui -->
-	<link rel="preload" as="image" href="assets/images/ui/heart_ul.svg" type="image/svg+xml">
-	<!-- css -->
-	<link rel="preload" href="assets/css/loaderCSS.css" as="style" />
-	<link rel="preload" href="assets/css/mainCSS.css" as="style" />
-	<link rel="preload" href="assets/css/piggyCSS.css" as="style" />
-	<link rel="preload" href="assets/css/backgroundEffects.css" as="style" />
+	<link rel="preload" href="assets/fonts/Rajdhani-Regular.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/Rajdhani-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/Rajdhani-Bold.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="preload" href="assets/fonts/Nunito-Variable.woff2" as="font" type="font/woff2" crossorigin />
 
 	<!-- css -->
 	<link rel="stylesheet" href="assets/css/loaderCSS.css" media="all">
 	<link rel="stylesheet" href="assets/css/mainCSS.css" media="all">
 	<link rel="stylesheet" href="assets/css/piggyCSS.css" media="all">
 	<link rel="stylesheet" href="assets/css/backgroundEffects.css" media="all">
+	<link rel="stylesheet" href="assets/css/themeCSS.css" media="all">
 </head>
 
 <body>
@@ -99,18 +85,16 @@
 
 	<div class="upperContent invisible">
 		<div class="content">
-			<link rel="stylesheet" href="assets/css/backgroundEffects.css" media="all">
-			<div class="menu">
+			<div class="menu themedMenu">
 				<h1 class="slideInto">My Favorite</h1>
 				<h1 class="slideInto">Games</h1>
-				<h2></h2>
 				<ul class="slideInto">
 					<li class="Trigger_heart Trigger_bg_cyberpunk"><span>Cyberpunk 2077</span></li>
-					<li class="Trigger_heart Trigger_bg_SGTRM"><span>Stray Gods:<br>The Roleplaying Musical</span></li>
-					<li class="Trigger_happy Trigger_bg_sims"><span>Sims 4</span></li>
+					<li class="Trigger_happy Trigger_bg_SGTRM"><span>Stray Gods:<br>The Roleplaying Musical</span></li>
+					<li class="Trigger_smile Trigger_bg_sims"><span>Sims 4</span></li>
 				</ul>
 				<div class="slideInto">
-					<a href="aboutme.html">Back</a>
+					<a href="aboutme.html">BACK</a>
 				</div>
 			</div>
 
@@ -205,12 +189,19 @@
 			<img class="imageBackground SGTRM backgroundElement" src="assets/images/background/SGTRM/backgroundImageSGTRM.avif" alt="" draggable="false" />
 
 			<script src="assets/javascript/backgroundEffects.js" defer></script>
+			<script src="assets/javascript/ThemeSwitcher.js" defer></script>
 		</div>
 	</div>
 
 	<div class="piggy invisible">
 		<svg class="body" aria-label="piggy's body">
 			<use href="assets/images/Piggy_Full.svg#body"></use>
+		</svg>
+		<svg class="SGTRM SGTRMCollar" aria-label="piggy's collar">
+			<use href="assets/images/Piggy_Full.svg#SGTRM_collar"></use>
+		</svg>
+		<svg class="SGTRM SGTRMClothing" aria-label="piggy's jacket">
+			<use href="assets/images/Piggy_Full.svg#SGTRM_clothing"></use>
 		</svg>
 		<svg class="cyberpunk silverhand" aria-label="piggy's cyberpunk Johnny Silverhand left arm">
 			<use href="assets/images/Piggy_Full.svg#cyberpunk_silverhand"></use>
@@ -245,6 +236,9 @@
 		<svg class="nose" aria-label="piggy's nose">
 			<use href="assets/images/Piggy_Full.svg#nose"></use>
 		</svg>
+		<svg class="SGTRM SGTRMNose" aria-label="piggy's nose piercing">
+			<use href="assets/images/Piggy_Full.svg#SGTRM_nose"></use>
+		</svg>
 		<div class="ears-hitbox ears-hitbox-1 hitbox"></div>
 		<div class="ears-hitbox ears-hitbox-2 hitbox"></div>
 		<div class="nose-hitbox hitbox"></div>
@@ -259,14 +253,7 @@
 		<svg class="glasses" aria-label="piggy's glasses">
 			<use href="assets/images/Piggy_Full.svg#glasses"></use>
 		</svg>
-		<div class="sims-wrapper">
-			<svg class="piggyOverlay sims" id="plumbob" aria-label="sims plumbob">
-				<use href="assets/images/background/sims/plumbob.svg"></use>
-			</svg>
-		</div>
-		<svg class="piggyOverlay SGTRM" aria-label="stray gods overlay">
-			<use href="assets/images/background/SGTRM/overlay.svg"></use>
-		</svg>
+		<div class="sims-wrapper"></div>
 	</div>
 
 	<script src="assets/javascript/MainScript.js" defer></script>

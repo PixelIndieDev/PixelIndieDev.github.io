@@ -1,24 +1,26 @@
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/assets/javascript/Caching.js').catch(err => console.warn('Service worker registration failed:', err));
+    });
+}
+
 const canvas = document.getElementById('hearts');
 const ctx = canvas.getContext('2d');
 
+let heartsScale = 1;
 function refreshHeartsBackgroundSize() {
     canvas.width = window.visualViewport.width;
     canvas.height = window.visualViewport.height;
+    heartsScale = Math.max(1, Math.hypot(canvas.width, canvas.height) / Math.hypot(1920, 1080));
 }
 refreshHeartsBackgroundSize();
 
 // loading screen
 window.addEventListener('load', function() {
-    errorPage = document.querySelector('.error-page');
     // if error page, then always show the loading screen
-    minimumWaitTime = 100;
-    // minimumWaitTime = 9999999999;
-    if (!errorPage) {
+    if (!document.querySelector('.error-page')) {
         // minimum wait time
-        const minTimer = new Promise(resolve => setTimeout(resolve, minimumWaitTime));
-        const pageLoaded = new Promise(resolve => resolve());
-
-        Promise.all([minTimer, pageLoaded]).then(() => {
+        setTimeout(() => {
             // stop eye animation
             const eyes = document.querySelector('.loader_eyes');
             const eyeStyle = getComputedStyle(eyes);
@@ -41,7 +43,7 @@ window.addEventListener('load', function() {
             canvas.classList.remove('blurry');
 
             setTimeout(() => {loader.style.display = 'none';}, 500); 
-        });
+        }, 100);
     }
 });
 
@@ -53,20 +55,21 @@ const heartsSize = 30;
 const heartsFallSpeed = 0.45;
 const heartsSwaySpeed = 0.01;
 
-function Heart() {
-    this.reset = function() {
+class Heart {
+    constructor() {
+        this.reset();
+    }
+    reset() {
         this.x = Math.random() * canvas.width;
-        this.y = -20;
+        this.y = -20 * heartsScale;
         this.size = Math.random() * heartsSize + (heartsSize * 0.4);
         this.speed = Math.random() * heartsFallSpeed + (heartsFallSpeed * 0.5);
         this.opacity = Math.random() * 0.7 + 0.3;
-        this.color = '#ffffff';
         this.sway = Math.random() * 1 - 0.5;
         this.swaySpeed = Math.random() * heartsSwaySpeed + (heartsSwaySpeed * 0.5);
         this.angle = 0;
         this.rotation = (Math.random() - 0.5) * 0.3;
-    };
-    this.reset();
+    }
 }
 
 for (let i = 0; i < heartsAmount; i++) {
@@ -77,11 +80,15 @@ for (let i = 0; i < heartsAmount; i++) {
 
 const heartSpriteCache = new Map();
 const SPRITE_SIZE_STEP = 2;
-function getHeartSprite(size, color) {
-    const dpr = window.devicePixelRatio || 1;
+let heartSpriteDpr = 0;
+function getHeartSprite(size, dpr) {
+    if (dpr !== heartSpriteDpr) {
+        heartSpriteCache.clear();
+        heartSpriteDpr = dpr;
+    }
+
     const bucketedSize = Math.round(size / SPRITE_SIZE_STEP) * SPRITE_SIZE_STEP;
-    const key = bucketedSize + '_' + color;
-    const cached = heartSpriteCache.get(key);
+    const cached = heartSpriteCache.get(bucketedSize);
     if (cached) return cached;
     const padding = bucketedSize * 0.6;
     const boxSize = bucketedSize + padding;
@@ -91,41 +98,41 @@ function getHeartSprite(size, color) {
     const sctx = spriteCanvas.getContext('2d');
     sctx.scale(dpr, dpr);
     sctx.translate(boxSize / 2, boxSize / 2);
-    sctx.fillStyle = color;
+    sctx.fillStyle = '#ffffff';
     sctx.beginPath();
     sctx.moveTo(0, -bucketedSize * 0.25);
     sctx.bezierCurveTo(bucketedSize * 0.5, -bucketedSize * 0.75, bucketedSize, -bucketedSize * 0.1, 0, bucketedSize * 0.5);
     sctx.bezierCurveTo(-bucketedSize, -bucketedSize * 0.1, -bucketedSize * 0.5, -bucketedSize * 0.75, 0, -bucketedSize * 0.25);
     sctx.fill();
-    heartSpriteCache.set(key, spriteCanvas);
+    heartSpriteCache.set(bucketedSize, spriteCanvas);
     return spriteCanvas;
 }
 
-function drawHeart(x, y, size, color, opacity, rotation) {
-    const sprite = getHeartSprite(size, color);
-    const dpr = window.devicePixelRatio || 1;
+function drawHeart(x, y, size, opacity, rotation, dpr) {
+    const sprite = getHeartSprite(size, dpr);
     const drawSize = sprite.width / dpr;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rotation);
+    const cos = Math.cos(rotation);
+    const sin = Math.sin(rotation);
+    ctx.setTransform(cos, sin, -sin, cos, x, y);
     ctx.globalAlpha = opacity;
     ctx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
-    ctx.restore();
 }
 
 let lastTime = performance.now();
 function animate(now) {
     const delta = Math.min((now - lastTime) / (1000 / 60), 5);
     lastTime = now;
+    const dpr = window.devicePixelRatio || 1;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    hearts.forEach(h => {
+    for (const h of hearts) {
         h.angle += h.swaySpeed * delta;
-        h.x += Math.sin(h.angle) * h.sway * delta;
-        h.y += h.speed * delta;
+        h.x += Math.sin(h.angle) * h.sway * heartsScale * delta;
+        h.y += h.speed * heartsScale * delta;
         h.rotation += 0.005 * delta;
-        if (h.y > canvas.height + 30) h.reset();
-        drawHeart(h.x, h.y, h.size, h.color, h.opacity, h.rotation);
-    });
+        if (h.y > canvas.height + 30 * heartsScale) h.reset();
+        drawHeart(h.x, h.y, h.size * heartsScale, h.opacity, h.rotation, dpr);
+    }
     requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);
@@ -180,15 +187,17 @@ class MenuResizer {
 }
 
 // content switching
-function navigateTo(url) {
-    fetch(url).then(res => res.text()).then(html => {
+function navigateTo(url, isHistoryNavigation = false) {
+    fetch(url).then(res => {
+        if (!res.ok) throw new Error(`page request failed with status ${res.status}`);
+        return res.text();
+    }).then(html => {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         const newContent = doc.querySelector('.content');
 
         const existingHrefs = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map(l => l.getAttribute('href')));
-        const incomingLinks = [...newContent.querySelectorAll('link[rel="stylesheet"]')];
-        const pendingLinks = incomingLinks.filter(link => !existingHrefs.has(link.getAttribute('href')));
+        const pendingLinks = [...doc.head.querySelectorAll('link[rel="stylesheet"]')].filter(link => !existingHrefs.has(link.getAttribute('href')));
 
         function doSwap() {
             const newPiggy = doc.querySelector('.piggy');
@@ -222,32 +231,23 @@ function navigateTo(url) {
             document.querySelector('.content').replaceWith(newContent);
             MenuResizer.animateFrom(oldMenuHeight);
             document.title = doc.title;
-            history.pushState({}, '', url);
 
-            const scripts = newContent.querySelectorAll('script');  
+            if (!isHistoryNavigation) history.pushState({}, '', url);
+
+            const scripts = newContent.querySelectorAll('script');
             if (scripts.length === 0) {
                 runRecallTriggers();
             } else {
                 let scriptsLoaded = 0;
+                const onScriptDone = () => {
+                    scriptsLoaded++;
+                    if (scriptsLoaded === scripts.length) runRecallTriggers();
+                };
                 scripts.forEach(oldScript => {
                     const newScript = document.createElement('script');
                     [...oldScript.attributes].forEach(attr => newScript.setAttribute(attr.name, attr.value));
-
-                    if (oldScript.src) {
-                        newScript.onload = () => {
-                            scriptsLoaded++;
-                            if (scriptsLoaded === scripts.length) runRecallTriggers();
-                        };
-                        newScript.onerror = () => {
-                            scriptsLoaded++;
-                            if (scriptsLoaded === scripts.length) runRecallTriggers();
-                        };
-                    } else {
-                        newScript.textContent = oldScript.textContent;
-                        scriptsLoaded++;
-                        if (scriptsLoaded === scripts.length) runRecallTriggers();
-                    }
-
+                    newScript.onload = onScriptDone;
+                    newScript.onerror = onScriptDone;
                     oldScript.replaceWith(newScript);
                 });
             }
@@ -257,50 +257,50 @@ function navigateTo(url) {
             doSwap();
         } else {
             let loaded = 0;
+            const onLinkDone = () => {
+                loaded++;
+                if (loaded === pendingLinks.length) doSwap();
+            };
             pendingLinks.forEach(link => {
                 const newLink = document.createElement('link');
                 newLink.rel = 'stylesheet';
                 newLink.href = link.getAttribute('href');
-                newLink.onload = () => {
-                    loaded++;
-                    if (loaded === pendingLinks.length) doSwap();
-                };
-                newLink.onerror = () => {
-                    loaded++;
-                    if (loaded === pendingLinks.length) doSwap();
-                };
+                newLink.onload = onLinkDone;
+                newLink.onerror = onLinkDone;
                 document.head.appendChild(newLink);
             });
         }
+    }).catch(err => {
+        console.warn('Content switch failed, loading the page normally:', err);
+        location.href = url;
     });
 }
 
 function runRecallTriggers() {
     if (typeof resetPiggyEmotion === 'function') resetPiggyEmotion();
     if (typeof recallTriggers === 'function') recallTriggers();
-    if (typeof recallTriggers_Stats === 'function') recallTriggers_Stats();
     checkAlreadyHovered();
 }
 
-function attachLinks() {
-    // don't add 404 error page button to the selectors, force website refresh
-    document.body.addEventListener('click', (e) => {
-        const link = e.target.closest('.content a');
-        if (!link || link.origin !== window.location.origin) return;
-        e.preventDefault();
-        navigateTo(link.href);
-    });
+// don't add 404 error page button to the selectors, force website refresh
+document.body.addEventListener('click', (e) => {
+    const link = e.target.closest('.content a');
+    if (!link || link.origin !== window.location.origin) return;
+    e.preventDefault();
+    navigateTo(link.href);
+});
 
-    document.querySelector('.menu').addEventListener('mousedown', (e) => {
-        const btn = e.target.closest('a');
-        if (btn) _pressedButton = btn;
-    });
-}
+let pressedMenuLink = null;
+document.body.addEventListener('mousedown', (e) => {
+    const link = e.target.closest('.menu a');
+    if (link && link.origin === window.location.origin) {
+        pressedMenuLink = link;
+    }
+});
 
 window.addEventListener('popstate', () => {
-    navigateTo(location.href);
+    navigateTo(location.href, true);
 });
-attachLinks();
 
 function checkAlreadyHovered() {
     const hovered = [...document.querySelectorAll(':hover')];
@@ -316,11 +316,10 @@ function checkAlreadyHovered() {
     }
 }
 
-let _pressedButton = null;
 document.addEventListener('mouseup', function() {
-    if (_pressedButton) {
-        const btn = _pressedButton;
-        _pressedButton = null;
+    if (pressedMenuLink) {
+        const btn = pressedMenuLink;
+        pressedMenuLink = null;
         if (!btn.matches(':hover')) {
             navigateTo(btn.href);
         }

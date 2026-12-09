@@ -42,33 +42,12 @@
 	}
 	</script>
 
-	<script>
-		if ('serviceWorker' in navigator) {
-			window.addEventListener('load', () => {
-				navigator.serviceWorker.register('/assets/javascript/Caching.js').catch(() => {});
-			});
-		}
-	</script>
-
 	<link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
 	<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
 	<link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
 	<meta name="apple-mobile-web-app-title" content="PixelIndieDev | Indie Game Developer, Modder & Null Stack Developer" />
 	<link rel="manifest" href="/assets/favicon/site.webmanifest" />
-
-	<!-- Preload -->
-	 <!-- piggy cartoon anim parts -->
-  	<link rel="preload" as="image" href="assets/images/Piggy_Full.svg" type="image/svg+xml">
-	<!-- social icons -->
-	<link rel="preload" as="image" href="assets/images/socials/social_icons.svg" type="image/svg+xml">
-	<!-- ui -->
-	<link rel="preload" as="image" href="assets/images/ui/heart_ul.svg" type="image/svg+xml">
-	<!-- css -->
-	<link rel="preload" href="assets/css/loaderCSS.css" as="style" />
-	<link rel="preload" href="assets/css/mainCSS.css" as="style" />
-	<link rel="preload" href="assets/css/piggyCSS.css" as="style" />
-	<link rel="preload" href="assets/css/backgroundEffects.css" as="style" />
 
 	<!-- css -->
 	<link rel="stylesheet" href="assets/css/loaderCSS.css" media="all">
@@ -126,22 +105,22 @@
 				
 				<div class="slideInto">
 					<div class="socialIcons">
-						<a href="https://x.com/PixelIndieDev" target="_blank" class="Trigger_drooling">
+						<a href="https://x.com/PixelIndieDev" target="_blank" rel="noopener noreferrer" class="Trigger_drooling">
 							<svg aria-label="Twitter logo">
 								<use href="assets/images/socials/social_icons.svg#twitter"></use>
 							</svg>
 						</a>
-						<a href="https://github.com/PixelIndieDev" target="_blank" class="Trigger_happy">
+						<a href="https://github.com/PixelIndieDev" target="_blank" rel="noopener noreferrer" class="Trigger_happy">
 							<svg aria-label="Github logo">
 								<use href="assets/images/socials/social_icons.svg#github"></use>
 							</svg>
 						</a>
-						<a href="https://www.youtube.com/@PixelIndieDev" target="_blank" class="Trigger_smile">
+						<a href="https://www.youtube.com/@PixelIndieDev" target="_blank" rel="noopener noreferrer" class="Trigger_smile">
 							<svg aria-label="Youtube logo">
 								<use href="assets/images/socials/social_icons.svg#youtube"></use>
 							</svg>
 						</a>
-						<a href="https://steamcommunity.com/id/PixelIndieDev/" target="_blank" class="Trigger_smile">
+						<a href="https://steamcommunity.com/id/PixelIndieDev/" target="_blank" rel="noopener noreferrer" class="Trigger_smile">
 							<svg aria-label="Steam logo">
 								<use href="assets/images/socials/social_icons.svg#steam"></use>
 							</svg>

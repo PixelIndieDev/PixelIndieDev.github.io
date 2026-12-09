@@ -24,9 +24,13 @@ class SvgMinifier {
     return new Set([...svg.matchAll(/\sid=["']([^"']+)["']/g)].map(m => m[1]));
   }
 
+  optimize(input, src) {
+    return optimize(input, { ...this.config, path: src }).data;
+  }
+
   minify(src, dist) {
     const input = fs.readFileSync(src, 'utf8');
-    const { data } = optimize(input, { ...this.config, path: src });
+    const data = this.optimize(input, src);
 
     const after = this.ids(data);
     const lost = [...this.ids(input)].filter(id => !after.has(id));

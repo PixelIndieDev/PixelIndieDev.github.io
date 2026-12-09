@@ -17,6 +17,7 @@
 	--themeButtonHoverBackground: #15BCB9;
 	--themeButtonActiveBackground: #116460;
 	--themeButtonDepthColor: #109391;
+	--themeButtonOutlineColor: #00000050;
 	--themeFadeTime: 0.4s;
 }
 
@@ -120,7 +121,6 @@ body {
 
 h1 {
 	font-size: 2.2vw;
-	text-decoration: none;
 	scale: 1;
 	transition: scale 0.2s ease;
 }
@@ -139,7 +139,6 @@ h1:hover {
 
 h2 {
 	font-size: 1.2vw;
-	text-decoration: none;
 	margin-bottom: 5vh;
 	scale: 1;
 	transition: scale 0.2s ease;
@@ -155,10 +154,13 @@ ul {
 	width: 8.5em;
 }
 
+.menu > ul {
+	margin-top: 5vh;
+}
+
 li {
 	list-style-image: url('../images/ui/heart_ul.svg');
   	list-style-type: square;
-	scale: 1;
 }
 
 li span {
@@ -180,7 +182,6 @@ li:hover span {
 	background: rgba(255,255,255,0.2);
 	box-shadow: 2vw 2vw 4vw -0.6vw rgba(0,0,0,0.2);
 	backdrop-filter: blur(0.5vw);
-	-webkit-backdrop-filter: blur(0.58vw);
 	border-radius: 1vw;
 	height: 8.25vw;
 	width: 20vw;
@@ -200,7 +201,6 @@ li:hover span {
 .socialIcons {
 	padding-top: 4vh;
 	display: flex;
-	flex-direction: ROW;
 	align-items: center;
 	justify-content: center;
 	user-select: none;
@@ -258,10 +258,8 @@ li:hover span {
 	background: var(--themeButtonBackground);
 	border: var(--btnBorder) solid var(--themeButtonTextColor);
 	border-radius: 0.5vw;
-	-webkit-transform-style: preserve-3d;
 	transform-style: preserve-3d;
-	-webkit-transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), color var(--themeFadeTime) ease, border-color var(--themeFadeTime) ease;
-	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), color var(--themeFadeTime) ease, border-color var(--themeFadeTime) ease;
+	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1), color var(--themeFadeTime) ease, border-color var(--themeFadeTime) ease;
 }
 
 .menu > .slideInto > a::before,
@@ -272,30 +270,23 @@ li:hover span {
 	height: 100%;
 	top: 0;
 	left: 0;
-	right: 0;
-	bottom: 0;
 	background: var(--themeButtonDepthColor);
 	border-radius: inherit;
-	-webkit-box-shadow: 0 0 0 var(--btnShadowBorder) #00000050, 0 var(--btnShadow) 0 var(--btnShadowBorder) #00000010;
-	box-shadow: 0 0 0 var(--btnShadowBorder) #00000050, 0 var(--btnShadow) 0 var(--btnShadowBorder) #00000010;
-	-webkit-transform: translate3d(0, var(--btnDepth), -1vw);
+	box-shadow: 0 0 0 var(--btnShadowBorder) var(--themeButtonOutlineColor), 0 var(--btnShadow) 0 var(--btnShadowBorder) #00000010;
 	transform: translate3d(0, var(--btnDepth), -1vw);
-	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-transform 150ms cubic-bezier(0, 0, 0.58, 1), -webkit-box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), background var(--themeFadeTime) ease;
+	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), background var(--themeFadeTime) ease;
 }
 
 @media (hover: hover) {
 	.menu > .slideInto > a:hover,
 	.backbuttonError:hover {
 		background: var(--themeButtonHoverBackground);
-		-webkit-transform: translate(0, calc(var(--btnDepth) * 0.25));
 		transform: translate(0, calc(var(--btnDepth) * 0.25));
 	}
 
 	.menu > .slideInto > a:hover::before,
 	.backbuttonError:hover::before {
-		-webkit-box-shadow: 0 0 0 var(--btnBorder) #00000050, 0 var(--btnShadowHover) 0 var(--btnShadowBorder) #00000010;
-		box-shadow: 0 0 0 var(--btnBorder) #00000050, 0 var(--btnShadowHover) 0 var(--btnShadowBorder) #00000010;
-		-webkit-transform: translate3d(0, calc(var(--btnDepth) * 0.83), -1vw);
+		box-shadow: 0 0 0 var(--btnBorder) var(--themeButtonOutlineColor), 0 var(--btnShadowHover) 0 var(--btnShadowBorder) #00000010;
 		transform: translate3d(0, calc(var(--btnDepth) * 0.83), -1vw);
 	}
 }
@@ -303,15 +294,12 @@ li:hover span {
 .menu > .slideInto > a:active,
 .backbuttonError:active {
 	background: var(--themeButtonActiveBackground);
-	-webkit-transform: translate(0, calc(var(--btnDepth) * 1.17));
 	transform: translate(0, calc(var(--btnDepth) * 1.17));
 }
 
 .menu > .slideInto > a:active::before,
 .backbuttonError:active::before {
-	-webkit-box-shadow: 0 0 0 var(--btnBorder) #00000050, 0 0 #00000010;
-	box-shadow: 0 0 0 var(--btnBorder) #00000050, 0 0 #00000010;
-	-webkit-transform: translate3d(0, 0, -1vw);
+	box-shadow: 0 0 0 var(--btnBorder) var(--themeButtonOutlineColor), 0 0 #00000010;
 	transform: translate3d(0, 0, -1vw);
 }
 
@@ -339,7 +327,6 @@ li:hover span {
 /* responsives */
 @media (max-aspect-ratio: 1800/1300) {
 	.menu {
-		min-height: 50vh;
 		width: 30vw;
 		left: 10vw;
 	}
@@ -349,6 +336,9 @@ li:hover span {
 	h2 {
 		font-size: 1.5vw;
 		margin-bottom: 2vh;
+	}
+	.menu > ul {
+		margin-top: 2vh;
 	}
 	.stats {
 		height: 15vw;
@@ -372,7 +362,6 @@ li:hover span {
 	}
 	.menu > .slideInto > a::before,
 	.backbuttonError::before {
-		width: 100%;
 		height: 105%;
 	}
 }
@@ -388,7 +377,6 @@ li:hover span {
 		min-height: 60vh;
 		width: 80vw;
 		backdrop-filter: blur(1vw);
-		-webkit-backdrop-filter: blur(1vw);
 		top: 6vh;
 		left: 10vw;
 	}
@@ -400,6 +388,9 @@ li:hover span {
 		pointer-events: none;
 		font-size: 4vw;
 		margin-bottom: 2vh;
+	}
+	.menu > ul {
+		margin-top: 2vh;
 	}
 	.stats {
 		background: rgba(255,255,255,0.3);
@@ -432,7 +423,6 @@ li:hover span {
 	}
 	.menu > .slideInto > a::before,
 	.backbuttonError::before {
-		width: 100%;
 		height: 110%;
 	}
 	ul {
@@ -457,6 +447,9 @@ li:hover span {
 		font-size: 5vw;
 		margin-bottom: 4vh;
 	}
+	.menu > ul {
+		margin-top: 4vh;
+	}
 	.menu > .slideInto > a,
 	.backbuttonError {
 		--btnDepth: 1.2vw;
@@ -471,7 +464,6 @@ li:hover span {
 	}
 	.menu > .slideInto > a::before,
 	.backbuttonError::before {
-		width: 100%;
 		height: 115%;
 	}
 	.socialIcons > a {
@@ -480,7 +472,6 @@ li:hover span {
 		padding: 0 3vw;
 	}
 	.stats {
-		left: 10vw;
 		height: 30vw;
 		width: 65vw;
 		left: 25vw;
@@ -501,7 +492,6 @@ li:hover span {
 
 @media (max-aspect-ratio: 500/1300) {
 	.stats {
-		left: 10vw;
 		height: 40vw;
 		width: 80vw;
 		left: 10vw;
@@ -514,5 +504,5 @@ li:hover span {
  * See http://animista.net/license for more info. 
  * w: http://animista.net, t: @cssanimista
  * ---------------------------------------------- */
-@keyframes entranceContent{0%{-webkit-transform:translateX(-100vw);transform:translateX(-100vw)}100%{-webkit-transform:translateX(0);transform:translateX(0)}}
+@keyframes entranceContent{0%{transform:translateX(-100vw)}100%{transform:translateX(0)}}
 @keyframes fade-in-left{0%{opacity:0;translate:-2vw 0 0}100%{opacity:1;translate:0 0 0}}

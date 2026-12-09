@@ -21,33 +21,12 @@
 	<meta name="twitter:description" content="Learn more about PixelIndieDev - a nature-loving indie developer with a birthday on May 28, a love for pink and plushies, and a love for games like Cyberpunk 2077 and The Sims 4." />
 	<meta name="twitter:image" content="https://pixelindiedev.github.io/assets/favicon/favicon-96x96.png" />
 
-	<script>
-		if ('serviceWorker' in navigator) {
-			window.addEventListener('load', () => {
-				navigator.serviceWorker.register('/assets/javascript/Caching.js').catch(() => {});
-			});
-		}
-	</script>
-
 	<link rel="icon" type="image/png" href="/assets/favicon/favicon-96x96.png" sizes="96x96" />
 	<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon.svg" />
 	<link rel="shortcut icon" href="/assets/favicon/favicon.ico" />
 	<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
 	<meta name="apple-mobile-web-app-title" content="PixelIndieDev | Indie Game Developer, Modder & Null Stack Developer" />
 	<link rel="manifest" href="/assets/favicon/site.webmanifest" />
-
-	<!-- Preload -->
-	 <!-- piggy cartoon anim parts -->
-  	<link rel="preload" as="image" href="assets/images/Piggy_Full.svg" type="image/svg+xml">
-	<!-- social icons -->
-	<link rel="preload" as="image" href="assets/images/socials/social_icons.svg" type="image/svg+xml">
-	<!-- ui -->
-	<link rel="preload" as="image" href="assets/images/ui/heart_ul.svg" type="image/svg+xml">
-	<!-- css -->
-	<link rel="preload" href="assets/css/loaderCSS.css" as="style" />
-	<link rel="preload" href="assets/css/mainCSS.css" as="style" />
-	<link rel="preload" href="assets/css/piggyCSS.css" as="style" />
-	<link rel="preload" href="assets/css/backgroundEffects.css" as="style" />
 
 	<!-- css -->
 	<link rel="stylesheet" href="assets/css/loaderCSS.css" media="all">
@@ -94,11 +73,8 @@
 
 	<div class="upperContent invisible">
 		<div class="content">
-			<link rel="stylesheet" href="assets/css/backgroundEffects.css" media="all">
-
 			<div class="menu">
 				<h1 class="slideInto">About Me</h1>
-				<h2></h2>
 				<ul class="slideInto">
 					<li class="Trigger_smile Trigger_bg_birthday"><span>Birthday: May 28</span></li>
 					<li class="Trigger_happy Trigger_bg_pink"><span>Favorite color: Pink</span></li>
@@ -113,20 +89,20 @@
 			</div>
 			
 			<svg class="pink backgroundElement" aria-label="pink hills">
-				<use href="assets/images/background/OtherBackgroundLayers.svg#pinkBackground"></use>
+				<use href="assets/images/background/background_layers.svg#pinkBackground"></use>
 			</svg>
 			<div class="naturebackground backgroundElement"></div>
 			<svg class="nature backgroundElement" aria-label="green hills featuring a river and trees">
-				<use href="assets/images/background/nature_combined.svg#hills"></use>
+				<use href="assets/images/background/background_layers.svg#hills"></use>
 			</svg>
 			<svg class="nature backgroundElement" aria-label="background grass">
-				<use href="assets/images/background/nature_combined.svg#grass_behind"></use>
+				<use href="assets/images/background/background_layers.svg#grass_behind"></use>
 			</svg>
 			<svg class="nature backgroundElement" aria-label="background flowers">
-				<use href="assets/images/background/nature_combined.svg#flowers"></use>
+				<use href="assets/images/background/background_layers.svg#flowers"></use>
 			</svg>
 			<svg class="birthday backgroundElement" aria-label="birthday flags">
-				<use href="assets/images/background/OtherBackgroundLayers.svg#birthdayflags"></use>
+				<use href="assets/images/background/background_layers.svg#birthdayflags"></use>
 			</svg>
 			<svg class="nature foregroundElement" aria-label="grass in front of piggy">
 				<use href="assets/images/Piggy_Full.svg#grass_infront"></use>

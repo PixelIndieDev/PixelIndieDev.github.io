@@ -20,7 +20,6 @@
   color: transparent;
   background: linear-gradient(90deg, white, white, rgba(255, 255, 255, 0.5), white, white);
   background-size: 300% auto;
-  -webkit-background-clip: text;
   background-clip: text;
 }
 
@@ -34,10 +33,6 @@
 	position: absolute;
   width: 10vw;
   height: 10vw;
-}
-
-.loader_nose {
-  animation: noseSniffing 3s ease infinite;
 }
 
 .loader_eyes {

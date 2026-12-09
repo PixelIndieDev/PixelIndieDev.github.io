@@ -46,8 +46,8 @@ class CssProcessor {
     return this.preprocessors.reduce((text, p) => p.before(text), content);
   }
 
-  postprocess(code) {
-    return this.preprocessors.reduce((text, p) => p.after(text), code);
+  postprocess(code, src) {
+    return this.preprocessors.reduce((text, p) => p.after(text, src), code);
   }
 
   process(srcDir, distDir, usageText, reserved) {
@@ -90,7 +90,7 @@ class CssProcessor {
       const entries = Object.entries(file.exports).sort((a, b) => b[1].name.length - a[1].name.length);
       for (const [original, mapping] of entries) code = code.split(mapping.name).join(this.classMap[original]);
       fs.mkdirSync(path.dirname(file.dist), { recursive: true });
-      fs.writeFileSync(file.dist, this.postprocess(code));
+      fs.writeFileSync(file.dist, this.postprocess(code, file.src));
     }
     return this.classMap;
   }

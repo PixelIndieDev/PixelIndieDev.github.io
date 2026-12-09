@@ -39,13 +39,18 @@
 	font-family: var(--themeFont);
 }
 
+.themedMenu h1,
+.themedMenu li {
+	position: relative;
+}
+
 .themedMenu::before {
 	content: '';
 	position: absolute;
 	inset: 0;
 	z-index: -1;
 	border-radius: inherit;
-	background: linear-gradient(180deg, #1d1599 0%, #2a4fb6 55%, #3472c4 80%, #45afe2 100%);
+	background: linear-gradient(180deg, #1d159975 0%, #2a4fb675 55%, #3472c475 80%, #45afe275 100%);
 	opacity: 0;
 	pointer-events: none;
 	transition: opacity var(--themeFadeTime) ease;
@@ -71,7 +76,8 @@
 	--themeButtonBackground: #1d1a24;
 	--themeButtonHoverBackground: #2e2a38;
 	--themeButtonActiveBackground: #0b0910;
-	--themeButtonDepthColor: transparent;
+	--themeButtonDepthColor: #a39a07;
+	--themeButtonOutlineColor: #aa9f07;
 }
 
 .themeSGTRM {
@@ -83,6 +89,7 @@
 	--themeButtonHoverBackground: #4c3073;
 	--themeButtonActiveBackground: #24163a;
 	--themeButtonDepthColor: #b06ad9;
+	--themeButtonOutlineColor: #9255cc;
 }
 
 .themeSims {
@@ -100,25 +107,44 @@
 	list-style-image: url('../images/ui/cyberpunk_ul.svg');
 }
 
-.themeCyberpunk .themedMenu > .slideInto > a::before {
-	box-shadow: none;
+.themeSGTRM li,
+.themeSims li {
+	list-style: none;
+}
+
+.themeSGTRM li::before,
+.themeSims li::before {
+	content: '';
+	position: absolute;
+	top: 0.1em;
+	left: -1em;
+	width: 1em;
+	height: 1em;
+	background: var(--themeListIcon) center / contain no-repeat;
+}
+
+.themeSGTRM li::before {
+	top: 0.018em;
+	left: -1.12em;
+	width: 1.093em;
+	height: 1.093em;
 }
 
 .themeSGTRM li:nth-child(3n+1) {
-	color: #c8e088;
-	list-style-image: url('../images/ui/SGTRM_green_ul.svg');
+	color: #a8c334;
+	--themeListIcon: url('../images/ui/SGTRM_green_ul.svg');
 }
 
 .themeSGTRM li:nth-child(3n+2) {
-	color: #e88098;
-	list-style-image: url('../images/ui/SGTRM_red_ul.svg');
+	color: #db3b52;
+	--themeListIcon: url('../images/ui/SGTRM_red_ul.svg');
 }
 
 .themeSGTRM li:nth-child(3n) {
-	color: #a0bcf8;
-	list-style-image: url('../images/ui/SGTRM_blue_ul.svg');
+	color: #6b93fc;
+	--themeListIcon: url('../images/ui/SGTRM_blue_ul.svg');
 }
 
 .themeSims li {
-	list-style-image: url('../images/ui/sims_ul.svg');
+	--themeListIcon: url('../images/ui/sims_ul.svg');
 }

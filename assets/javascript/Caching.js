@@ -5,11 +5,10 @@ const PAGES_CACHE = `piggy-pages-${CACHE_VERSION}`;
 const PRECACHE_ASSETS = [
     '/assets/images/Piggy_Full.svg',
     '/assets/images/socials/social_icons.svg',
-    '/assets/images/ui/heart_ul.svg',
-    '/assets/images/background/nature_combined.svg',
-    '/assets/images/background/OtherBackgroundLayers.svg',
+    '/assets/images/background/background_layers.svg',
     '/assets/images/background/sims/plumbob.svg',
     '/assets/images/background/sims/backgroundImageSims.avif',
+    '/assets/images/background/SGTRM/backgroundImageSGTRM.avif',
     '/assets/css/loaderCSS.css',
     '/assets/css/mainCSS.css',
     '/assets/css/piggyCSS.css',

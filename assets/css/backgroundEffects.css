@@ -1,12 +1,12 @@
 .birthday,
 .pink,
+.nature,
 .naturebackground {
   position: fixed;
   pointer-events: none;
   transition: transform 0.4s ease, opacity 0.4s ease;
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
 
 .pink {
@@ -14,13 +14,6 @@
 }
 
 .nature {
-  position: fixed;
-  pointer-events: none;
-  transition: transform 0.4s ease, opacity 0.4s ease;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  -webkit-transform: translateY(100vh);
   transform: translateY(100vh);
 }
 
@@ -37,7 +30,6 @@
 }
 
 .birthday {
-  -webkit-transform: translateY(-100vh);
   transform: translateY(-100vh);
 }
 
@@ -66,29 +58,15 @@
   z-index: 500;
 }
 
-.glowing {
-  animation: pulse-glow 2s ease-in-out infinite;
-}
-
-.imageBackground,
-.piggyOverlay {
+.imageBackground {
   opacity: 0;
-  position: absolute;
   pointer-events: none;
   transition: transform 0.4s ease, opacity 0.4s ease;
-}
-
-.imageBackground {
   width: 110%;
   height: 110%;
   object-fit: cover;
-  filter: blur(0.6vw);
+  filter: blur(0.6vmax);
   position: fixed;
-}
-
-.piggyOverlay {
-  width: 100%;
-  height: 100%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -104,13 +82,10 @@
   transition: opacity 0.4s ease;
   width: 100%;
   height: 100%;
-  -webkit-mask-image: url("../images/background/sims/plumbob.svg");
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
+  background: url("../images/background/sims/plumbob.svg") center / contain no-repeat;
   mask-image: url("../images/background/sims/plumbob.svg");
   mask-repeat: no-repeat;
   mask-position: center;
-  filter: none !important;
 }
 
 .sims-wrapper::after {
@@ -179,7 +154,6 @@
   display: block;
   height: max-content;
   background: linear-gradient(0deg, #56ecf9, #56ebf99d);
-  -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   writing-mode: vertical-lr;
@@ -279,47 +253,37 @@
   }
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 6vw #56ecf9)
-  }
-  50% {
-    filter: drop-shadow(0 0 9vw #56ecf9)
-  }
-}
-
 @keyframes SGTRMLightFlicker {
   0%,
   100% {
-    filter: blur(0.6vw) brightness(1)
+    filter: blur(0.6vmax) brightness(1)
   }
   9% {
-    filter: blur(0.6vw) brightness(0.94)
+    filter: blur(0.6vmax) brightness(0.94)
   }
   13% {
-    filter: blur(0.6vw) brightness(1.04)
+    filter: blur(0.6vmax) brightness(1.04)
   }
   24% {
-    filter: blur(0.6vw) brightness(0.97)
+    filter: blur(0.6vmax) brightness(0.97)
   }
   38% {
-    filter: blur(0.6vw) brightness(1.03)
+    filter: blur(0.6vmax) brightness(1.03)
   }
   44% {
-    filter: blur(0.6vw) brightness(0.92)
+    filter: blur(0.6vmax) brightness(0.92)
   }
   49% {
-    filter: blur(0.6vw) brightness(1.02)
+    filter: blur(0.6vmax) brightness(1.02)
   }
   63% {
-    filter: blur(0.6vw) brightness(0.98)
+    filter: blur(0.6vmax) brightness(0.98)
   }
   74% {
-    filter: blur(0.6vw) brightness(1.05)
+    filter: blur(0.6vmax) brightness(1.05)
   }
   83% {
-    filter: blur(0.6vw) brightness(0.95)
+    filter: blur(0.6vmax) brightness(0.95)
   }
 }
 

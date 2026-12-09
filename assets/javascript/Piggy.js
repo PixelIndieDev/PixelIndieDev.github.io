@@ -4,7 +4,10 @@ const MAX_DISTANCE_RATIO = 0.6;
 
 const isPiggyOnMobile = window.matchMedia('(max-aspect-ratio: 1500/1300)');
 
-const eyeElement = document.querySelector('.eyes use');
+const eyeElement = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+const neutralEyesUse = document.querySelector('.eyes use');
+neutralEyesUse.replaceWith(eyeElement);
+eyeElement.append(neutralEyesUse);
 const piggyElement = document.querySelector('.piggy');
 
 function getEyeMetrics() {
@@ -20,8 +23,6 @@ function getEyeMetrics() {
     };
 }
 
-const mouthElement = document.querySelector('.mouth use');
-const noseElement = document.querySelector('.nose');
 const glassCracksElement = document.querySelector('.glassesCracks');
 const ear_L_Elements = document.querySelectorAll(".ear_l");
 const ear_R_Elements = document.querySelectorAll(".ear_r");
@@ -40,66 +41,30 @@ noseHitboxElement.addEventListener('click', function() {
 
     switchEmotion(Emotion.ANGRY);
     angryTimer = setTimeout(function() {
-        if (piggyEmotion == Emotion.ANGRY) {
+        if (piggyEmotion === Emotion.ANGRY) {
             switchEmotion(Emotion.NEUTRAL);
         }
         angryTimer = null;
     }, 2000);
 });
 
-glassesHitboxElement.addEventListener('click', function() {
-    doShocked();
-});
+glassesHitboxElement.addEventListener('click', doShocked);
+glassesHitboxElement2.addEventListener('click', doShocked);
 
-glassesHitboxElement2.addEventListener('click', function() {
-    doShocked();
-});
-
-let earTimer = null;
-earsHitboxElement.addEventListener('click', function() {
-    if (earTimer) {
+function bindEarWobble(earHitbox, earElements) {
+    let earTimer = null;
+    earHitbox.addEventListener('click', function() {
         clearTimeout(earTimer);
-    }
-
-    let className = "wobbleEar";
-    ear_L_Elements.forEach(a => {
-        a.classList.remove(className);
-        void a.parentElement.offsetWidth;
-
-        a.classList.add(className);
-        void a.parentElement.offsetWidth;
+        earElements.forEach(ear => ear.classList.remove('wobbleEar'));
+        void piggyElement.offsetWidth;
+        earElements.forEach(ear => ear.classList.add('wobbleEar'));
+        earTimer = setTimeout(() => {
+            earElements.forEach(ear => ear.classList.remove('wobbleEar'));
+        }, 500);
     });
-    earTimer = setTimeout(function() {
-        ear_L_Elements.forEach(a => {
-            a.classList.remove(className);
-            void a.parentElement.offsetWidth;
-        });
-        earTimer = null;
-    }, 500);
-});
-
-let earTimer2 = null;
-earsHitboxElement2.addEventListener('click', function() {
-    if (earTimer2) {
-        clearTimeout(earTimer2);
-    }
-
-    let className = "wobbleEar";
-    ear_R_Elements.forEach(a => {
-        a.classList.remove(className);
-        void a.parentElement.offsetWidth;
-
-        a.classList.add(className);
-        void a.parentElement.offsetWidth;
-    });
-    earTimer2 = setTimeout(function() {
-        ear_R_Elements.forEach(a => {
-            a.classList.remove(className);
-            void a.parentElement.offsetWidth;
-        });
-        earTimer2 = null;
-    }, 500);
-});
+}
+bindEarWobble(earsHitboxElement, ear_L_Elements);
+bindEarWobble(earsHitboxElement2, ear_R_Elements);
 
 let shockedTimer = null;
 function doShocked() {
@@ -112,7 +77,7 @@ function doShocked() {
     switchEmotion(Emotion.SHOCKED);
 
     shockedTimer = setTimeout(function() {
-        if (piggyEmotion == Emotion.SHOCKED) {
+        if (piggyEmotion === Emotion.SHOCKED) {
             switchEmotion(Emotion.NEUTRAL);
         }
         glassCracksElement.style.transition = "opacity 0.5s linear";
@@ -200,7 +165,7 @@ function updateEyePosition(cursorX, cursorY) {
     const remapDist = Math.min(Math.max((dist - m.minDistance) / (m.maxDistance - m.minDistance), 0), 1);
     const scale = dist > 0 ? (remapDist * m.maxOffset) / dist : 0;
     eyeElement.style.transform = `translate(${dx * scale}px, ${dy * scale}px)`;
-    if (piggyEmotion == Emotion.SAD) switchEmotion(Emotion.NEUTRAL);
+    if (piggyEmotion === Emotion.SAD) switchEmotion(Emotion.NEUTRAL);
 }
 
 let mouseX = 0, mouseY = 0, ticking = false, leftWindow = false, eyeAnimFrame = null;
@@ -244,30 +209,62 @@ document.addEventListener('mouseleave', (event) => {
 });
 
 const emotionAssets = {
-    [Emotion.NEUTRAL]: { eyes: eyes_neutral, mouth: mouth_neutral },
-    [Emotion.SMILE]: { eyes: eyes_neutral, mouth: mouth_smile },
-    [Emotion.HAPPY]: { eyes: eyes_neutral, mouth: mouth_happy },
-    [Emotion.HEARTS]: { eyes: eyes_hearts, mouth: mouth_happy },
-    [Emotion.SAD]: { eyes: eyes_sad, mouth: mouth_sad },
-    [Emotion.DROOLING]: { eyes: eyes_drooling, mouth: mouth_drooling },
-    [Emotion.ANGRY]: { eyes: eyes_angry, mouth: mouth_neutral },
-    [Emotion.SHOCKED]: { eyes: eyes_shocked, mouth: mouth_shocked },
+    [Emotion.NEUTRAL]: { eyesHref: eyes_neutral, mouthHref: mouth_neutral },
+    [Emotion.SMILE]: { eyesHref: eyes_neutral, mouthHref: mouth_smile },
+    [Emotion.HAPPY]: { eyesHref: eyes_neutral, mouthHref: mouth_happy },
+    [Emotion.HEARTS]: { eyesHref: eyes_hearts, mouthHref: mouth_happy },
+    [Emotion.SAD]: { eyesHref: eyes_sad, mouthHref: mouth_sad },
+    [Emotion.DROOLING]: { eyesHref: eyes_drooling, mouthHref: mouth_drooling },
+    [Emotion.ANGRY]: { eyesHref: eyes_angry, mouthHref: mouth_neutral },
+    [Emotion.SHOCKED]: { eyesHref: eyes_shocked, mouthHref: mouth_shocked },
 };
 
+function createEmotionVariants(container, hrefs) {
+    const shownUse = container.querySelector('use');
+    const usesByHref = new Map([[shownUse.getAttribute('href'), shownUse]]);
+    const newUses = [];
+    for (const href of hrefs) {
+        if (usesByHref.has(href)) continue;
+        const use = shownUse.cloneNode(false);
+        use.setAttribute('href', href);
+        use.setAttribute('display', 'none');
+        usesByHref.set(href, use);
+        newUses.push(use);
+    }
+    container.append(...newUses);
+    return usesByHref;
+}
+const eyeVariants = createEmotionVariants(eyeElement, Object.values(emotionAssets).map(assets => assets.eyesHref));
+const mouthVariants = createEmotionVariants(document.querySelector('.mouth'), Object.values(emotionAssets).map(assets => assets.mouthHref));
+
+function showVariant(usesByHref, shownHref) {
+    for (const [href, use] of usesByHref) {
+        if (href === shownHref) {
+            use.removeAttribute('display');
+        } else {
+            use.setAttribute('display', 'none');
+        }
+    }
+}
+
 function switchEmotion(newEmotion) {
-    const cfg = emotionAssets[newEmotion];
-    piggyEmotion = cfg ? newEmotion : Emotion.NEUTRAL;
-    const { eyes, mouth } = emotionAssets[piggyEmotion];
-    eyeElement.setAttribute('href', eyes);
-    mouthElement.setAttribute('href', mouth);
+    piggyEmotion = newEmotion;
+    const { eyesHref, mouthHref } = emotionAssets[newEmotion];
+    showVariant(eyeVariants, eyesHref);
+    showVariant(mouthVariants, mouthHref);
     removeAnimClasses();
     if (piggyEmotion === Emotion.HEARTS) eyeElement.parentElement.classList.add('hearteyes');
-    if (piggyEmotion === Emotion.ANGRY) noseElement.classList.add('snoutWiggle');
+    if (piggyEmotion === Emotion.ANGRY) {
+        const noses = piggyElement.querySelectorAll('.nose, .SGTRMNose');
+        noses.forEach(nose => nose.classList.remove('snoutWiggle'));
+        void piggyElement.offsetWidth;
+        noses.forEach(nose => nose.classList.add('snoutWiggle'));
+    }
 }
+
+piggyElement.addEventListener('animationend', (e) => e.target.classList.remove('snoutWiggle'));
 
 function removeAnimClasses() {
     eyeElement.parentElement.classList.remove("hearteyes");
     void eyeElement.offsetWidth;
-    noseElement.classList.remove("snoutWiggle");
-    void noseElement.parentElement.offsetWidth;
 }
