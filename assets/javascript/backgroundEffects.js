@@ -13,6 +13,18 @@ window.recallTriggers_backgroundEffects = function() {
 
     bindToggle(".Trigger_bg_sims", ".sims, .sims-wrapper", "appearOnScreen", "simsShadow");
     bindToggle(".Trigger_bg_SGTRM", ".SGTRM", "appearOnScreen");
+
+    const SGTRMTrigger = document.querySelector(".Trigger_bg_SGTRM");
+    if (SGTRMTrigger) {
+        let SGTRMFadeTimer = null;
+        SGTRMTrigger.addEventListener("mouseleave", () => {
+            const piggy = document.querySelector(".piggy");
+            piggy.classList.add("SGTRMFading");
+            clearTimeout(SGTRMFadeTimer);
+            SGTRMFadeTimer = setTimeout(() => piggy.classList.remove("SGTRMFading"), 400);
+        });
+    }
+
     bindToggle(".Trigger_bg_cyberpunk", ".cyberpunk", "appearOnScreen", "cyberpunkShadow");
     bindToggle(".Trigger_bg_nature", ".nature", "onScreen");
     bindToggle(".Trigger_bg_nature", ".naturebackground", "appearOnScreen");

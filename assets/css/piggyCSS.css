@@ -88,13 +88,8 @@
   opacity: 1;
 }
 
-.piggy.cyberpunkShadow .SGTRM,
-.piggy.simsShadow .SGTRM {
-  opacity: 0;
-  transition: none;
-}
-
-.piggy:has(.SGTRM.appearOnScreen) {
+.piggy:has(.SGTRM.appearOnScreen),
+.piggy.SGTRMFading {
   filter: none;
   transition-property: opacity, visibility;
 }
