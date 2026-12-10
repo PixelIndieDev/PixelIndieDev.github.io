@@ -16,7 +16,7 @@ function refreshHeartsBackgroundSize() {
 refreshHeartsBackgroundSize();
 
 // loading screen
-window.addEventListener('load', function() {
+window.addEventListener('load', function () {
     // if error page, then always show the loading screen
     if (!document.querySelector('.error-page')) {
         // minimum wait time
@@ -42,7 +42,7 @@ window.addEventListener('load', function() {
             content.classList.remove('invisible');
             canvas.classList.remove('blurry');
 
-            setTimeout(() => {loader.style.display = 'none';}, 500); 
+            setTimeout(() => { loader.style.display = 'none'; }, 500);
         }, 100);
     }
 });
@@ -153,36 +153,27 @@ window.addEventListener('resize', () => {
 
 class MenuResizer {
     static RESIZING_CLASS = 'menuResizing';
-    static DURATION_MS = 300; // must match trans time in .menuResizing in mainCSS.css
+    static DURATION_MS = 300;
 
     static measure() {
         const menu = document.querySelector('.menu');
-        return menu ? menu.getBoundingClientRect().height : null;
+        return menu ? menu.getBoundingClientRect() : null;
     }
 
-    static animateFrom(oldHeight) {
+    static animateFrom(oldRect) {
         const menu = document.querySelector('.menu');
-        if (!menu || oldHeight === null) return;
+        if (!menu || oldRect === null) return;
 
-        const newHeight = menu.getBoundingClientRect().height;
-        if (Math.abs(newHeight - oldHeight) < 1) return;
+        const newRect = menu.getBoundingClientRect();
+        const topShift = oldRect.top - newRect.top - (newRect.height - oldRect.height) / 2;
+        if (Math.abs(newRect.height - oldRect.height) < 1 && Math.abs(topShift) < 1) return;
 
         menu.classList.add(MenuResizer.RESIZING_CLASS);
-        menu.style.height = oldHeight + 'px';
-        void menu.offsetHeight;
-        menu.style.height = newHeight + 'px';
-
-        let finished = false;
-        const finish = () => {
-            if (finished) return;
-            finished = true;
-            menu.classList.remove(MenuResizer.RESIZING_CLASS);
-            menu.style.height = '';
-        };
-        menu.addEventListener('transitionend', (e) => {
-            if (e.target === menu && e.propertyName === 'height') finish();
-        });
-        setTimeout(finish, MenuResizer.DURATION_MS + 100);
+        const resize = menu.animate([
+            { height: oldRect.height + 'px', translate: `0 ${topShift}px` },
+            { height: newRect.height + 'px', translate: '0 0' }
+        ], { duration: MenuResizer.DURATION_MS, easing: 'ease' });
+        resize.finished.then(() => menu.classList.remove(MenuResizer.RESIZING_CLASS), () => menu.classList.remove(MenuResizer.RESIZING_CLASS));
     }
 }
 
@@ -202,7 +193,6 @@ function navigateTo(url, isHistoryNavigation = false) {
         function doSwap() {
             const newPiggy = doc.querySelector('.piggy');
             const existingPiggy = document.querySelector('.piggy');
-            newPiggy.classList.remove('invisible');
             const newChildren = [...newPiggy.children];
             const existingChildren = [...existingPiggy.children];
             // remove children if missing
@@ -225,11 +215,10 @@ function navigateTo(url, isHistoryNavigation = false) {
                     }
                 }
             });
-            newPiggy.style.animation = 'none';
 
-            const oldMenuHeight = MenuResizer.measure();
+            const oldMenuRect = MenuResizer.measure();
             document.querySelector('.content').replaceWith(newContent);
-            MenuResizer.animateFrom(oldMenuHeight);
+            MenuResizer.animateFrom(oldMenuRect);
             document.title = doc.title;
 
             if (!isHistoryNavigation) history.pushState({}, '', url);
@@ -316,7 +305,7 @@ function checkAlreadyHovered() {
     }
 }
 
-document.addEventListener('mouseup', function() {
+document.addEventListener('mouseup', function () {
     if (pressedMenuLink) {
         const btn = pressedMenuLink;
         pressedMenuLink = null;
@@ -326,4 +315,4 @@ document.addEventListener('mouseup', function() {
     }
 });
 
-document.addEventListener('touchstart', () => {}, { passive: true });
+document.addEventListener('touchstart', () => { }, { passive: true });

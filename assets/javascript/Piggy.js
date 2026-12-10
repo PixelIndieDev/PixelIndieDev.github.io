@@ -121,7 +121,6 @@ window.recallTriggers = function() {
         ".Trigger_heart": Emotion.HEARTS,
         ".Trigger_happy": Emotion.HAPPY,
         ".Trigger_smile": Emotion.SMILE,
-        ".Trigger_sad": Emotion.SAD,
         ".Trigger_drooling": Emotion.DROOLING
     };
 
@@ -253,7 +252,10 @@ function switchEmotion(newEmotion) {
     showVariant(eyeVariants, eyesHref);
     showVariant(mouthVariants, mouthHref);
     removeAnimClasses();
-    if (piggyEmotion === Emotion.HEARTS) eyeElement.parentElement.classList.add('hearteyes');
+    if (piggyEmotion === Emotion.HEARTS) {
+        void eyeElement.offsetWidth;
+        eyeElement.parentElement.classList.add('hearteyes');
+    }
     if (piggyEmotion === Emotion.ANGRY) {
         const noses = piggyElement.querySelectorAll('.nose, .SGTRMNose');
         noses.forEach(nose => nose.classList.remove('snoutWiggle'));
@@ -266,5 +268,4 @@ piggyElement.addEventListener('animationend', (e) => e.target.classList.remove('
 
 function removeAnimClasses() {
     eyeElement.parentElement.classList.remove("hearteyes");
-    void eyeElement.offsetWidth;
 }
