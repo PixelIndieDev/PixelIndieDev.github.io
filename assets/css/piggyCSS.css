@@ -23,7 +23,7 @@
 
 /* piggy */
 .piggy {
-  position: absolute;
+  position: fixed;
   width: 60vw;
   height: 60vw;
   user-select: none;
@@ -37,6 +37,7 @@
   max-width: 100vh;
   max-height: 100vh;
   overflow: hidden;
+  --piggyArtWidthRatio: 1;
 }
 
 .piggy>* {
@@ -102,15 +103,19 @@
   position: absolute;
   pointer-events: auto;
   cursor: grab;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  left: calc(50% - var(--piggyArtWidthRatio) * 50% + var(--hitboxLeft) * var(--piggyArtWidthRatio));
+  width: calc(var(--hitboxWidth) * var(--piggyArtWidthRatio));
 
   /* debug */
   /* background: rgba(255, 0, 0, 0.3); */
 }
 
 .nose-hitbox {
-  width: 34%;
+  --hitboxWidth: 34%;
   height: 25%;
-  left: 33%;
+  --hitboxLeft: 33%;
   top: 45%;
   border-radius: 100% 100% 70% 70%;
 }
@@ -118,36 +123,36 @@
 .glasses-hitbox {
   cursor: crosshair;
 
-  width: 35%;
+  --hitboxWidth: 35%;
   height: 35%;
   border-radius: 40% 40% 80% 80%;
 }
 
 .glasses-hitbox-1 {
-  left: 12.5%;
+  --hitboxLeft: 12.5%;
   top: 22%;
 }
 
 .glasses-hitbox-2 {
-  left: 52.5%;
+  --hitboxLeft: 52.5%;
   top: 22%;
 }
 
 .ears-hitbox {
-  width: 28%;
+  --hitboxWidth: 28%;
   height: 20%;
 }
 
 .ears-hitbox-1 {
   top: 10%;
-  left: 5%;
+  --hitboxLeft: 5%;
   transform: rotate(-45deg);
   border-radius: 300% 200% 100% 200%;
 }
 
 .ears-hitbox-2 {
   top: 10%;
-  left: 67.5%;
+  --hitboxLeft: 67.5%;
   transform: rotate(45deg);
   border-radius: 200% 300% 200% 100%;
 }
@@ -176,11 +181,7 @@
     transition: none;
     translate: 0 0;
     animation: entrancePiggyMobile 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  }
-
-  .hitbox {
-    pointer-events: none;
-    cursor: none;
+    --piggyArtWidthRatio: calc(55 / 110);
   }
 }
 
@@ -198,12 +199,20 @@
     left: -30vw;
     bottom: -3vh;
     rotate: 10deg;
+    --piggyArtWidthRatio: calc(65 / 120);
+  }
+}
+
+@media (min-aspect-ratio: 1500/1300) and (max-height: 500px) {
+  .piggy {
+    width: 100svh;
+    height: 100svh;
+    right: -12svh;
   }
 }
 
 /* animations */
 @keyframes PulseHeartEyes {
-
   0%,
   100% {
     scale: 1.0
@@ -221,7 +230,6 @@
  * w: http://animista.net, t: @cssanimista
  * ---------------------------------------------- */
 @keyframes wobbleSnout {
-
   0%,
   100% {
     transform: translateX(0);
@@ -229,23 +237,23 @@
   }
 
   15% {
-    transform: translateX(-30px) rotate(-6deg)
+    transform: translateX(-2.78%) rotate(-6deg)
   }
 
   30% {
-    transform: translateX(15px) rotate(6deg)
+    transform: translateX(1.39%) rotate(6deg)
   }
 
   45% {
-    transform: translateX(-15px) rotate(-3.6deg)
+    transform: translateX(-1.39%) rotate(-3.6deg)
   }
 
   60% {
-    transform: translateX(9px) rotate(2.4deg)
+    transform: translateX(0.83%) rotate(2.4deg)
   }
 
   75% {
-    transform: translateX(-6px) rotate(-1.2deg)
+    transform: translateX(-0.56%) rotate(-1.2deg)
   }
 }
 
@@ -258,23 +266,23 @@
   }
 
   15% {
-    transform: translateX(-7.5px) rotate(-1.5deg)
+    transform: translateX(-0.69%) rotate(-1.5deg)
   }
 
   30% {
-    transform: translateX(3.75px) rotate(1.5deg)
+    transform: translateX(0.35%) rotate(1.5deg)
   }
 
   45% {
-    transform: translateX(-3.75px) rotate(-.9deg)
+    transform: translateX(-0.35%) rotate(-.9deg)
   }
 
   60% {
-    transform: translateX(2.25px) rotate(.6deg)
+    transform: translateX(0.21%) rotate(.6deg)
   }
 
   75% {
-    transform: translateX(-1.5px) rotate(-.3deg)
+    transform: translateX(-0.14%) rotate(-.3deg)
   }
 }
 
