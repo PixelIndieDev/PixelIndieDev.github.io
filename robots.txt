@@ -3,4 +3,9 @@ Disallow: /assets/images/socials/
 Disallow: /assets/images/background/
 Disallow: /assets/images/ui/
 Disallow: /assets/images/Piggy_Full.svg
+Allow: /llms.txt
+Allow: /*.md$
+
+# AI tools: markdown versions of every page are listed in https://pixelindiedev.github.io/llms.txt
+
 Sitemap: https://pixelindiedev.github.io/sitemap.xml
