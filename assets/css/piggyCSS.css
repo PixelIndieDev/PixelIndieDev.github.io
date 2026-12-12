@@ -89,12 +89,6 @@
   opacity: 1;
 }
 
-.piggy:has(.SGTRM.appearOnScreen),
-.piggy.SGTRMFading {
-  filter: none;
-  transition-property: opacity, visibility;
-}
-
 .piggy.simsShadow .glasses {
   filter: drop-shadow(var(--simsShadowGlasses) var(--simsShadowColor));
 }
