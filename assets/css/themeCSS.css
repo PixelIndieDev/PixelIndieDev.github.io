@@ -104,15 +104,17 @@
 }
 
 .themeCyberpunk li {
-	list-style-image: url('../images/ui/cyberpunk_ul.svg');
+	--themeListIcon: url('../images/ui/cyberpunk_ul.svg');
 }
 
+.themeCyberpunk li,
 .themeSGTRM li,
 .themeSims li {
 	list-style: none;
 }
 
 .themeSGTRM li::before,
+.themeCyberpunk li::before,
 .themeSims li::before {
 	content: '';
 	position: absolute;
@@ -121,6 +123,14 @@
 	width: 1em;
 	height: 1em;
 	background: var(--themeListIcon) center / contain no-repeat;
+}
+
+.themeCyberpunk li::before {
+	left: -1.1em;
+}
+
+.themeSims li::before {
+	left: -1.05em;
 }
 
 .themeSGTRM li::before {
