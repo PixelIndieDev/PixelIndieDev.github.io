@@ -181,8 +181,9 @@
 
 @media (max-aspect-ratio: 750/1300) {
   .piggy {
-    left: -40vw;
-    bottom: -8vh;
+    left: -35vw;
+    bottom: -4vh;
+    rotate: 10deg;
   }
 }
 
