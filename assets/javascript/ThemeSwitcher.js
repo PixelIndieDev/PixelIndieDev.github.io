@@ -26,8 +26,9 @@ window.recallTriggers_themes = function() {
 
 function applyTextShifts(menuTexts, shifts) {
     menuTexts.forEach((element, index) => {
-        element.style.letterSpacing = shifts ? shifts[index].letterSpacing : "";
-        element.style.top = shifts ? shifts[index].top : "";
+        const shiftedText = element.querySelector("span") ?? element;
+        shiftedText.style.letterSpacing = shifts ? shifts[index].letterSpacing : "";
+        shiftedText.style.top = shifts ? shifts[index].top : "";
     });
 }
 

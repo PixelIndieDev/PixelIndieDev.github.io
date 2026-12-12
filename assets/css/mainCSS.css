@@ -182,9 +182,25 @@ ul {
 li {
 	list-style-image: url('../images/ui/heart_ul.svg');
 	list-style-type: square;
+	position: relative;
+}
+
+.favoriteGamesList li {
+	width: 11.6em;
+}
+
+li::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: -1.2em;
+	width: 1.2em;
 }
 
 li span {
+	position: relative;
+	pointer-events: none;
 	display: inline-block;
 	vertical-align: top;
 	transform-origin: left center;
@@ -296,7 +312,19 @@ li:hover span {
 	transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), box-shadow 150ms cubic-bezier(0, 0, 0.58, 1), background var(--themeFadeTime) ease;
 }
 
+.menu>.slideInto>a::after,
+.backbuttonError::after {
+	position: absolute;
+	content: '';
+	inset: 0;
+}
+
 @media (hover: hover) {
+
+	.menu>.slideInto>a:hover::after,
+	.backbuttonError:hover::after {
+		top: calc(var(--btnDepth) * -0.25 - 2px);
+	}
 
 	.menu>.slideInto>a:hover,
 	.backbuttonError:hover {
@@ -315,6 +343,11 @@ li:hover span {
 .backbuttonError:active {
 	background: var(--themeButtonActiveBackground);
 	transform: translate(0, calc(var(--btnDepth) * 1.17));
+}
+
+.menu>.slideInto>a:active::after,
+.backbuttonError:active::after {
+	top: calc(var(--btnDepth) * -1.17 - 2px);
 }
 
 .menu>.slideInto>a:active::before,
