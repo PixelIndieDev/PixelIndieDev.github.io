@@ -50,7 +50,7 @@ class CssProcessor {
     return this.preprocessors.reduce((text, p) => p.after(text, src), code);
   }
 
-  process(srcDir, distDir, usageText, reserved) {
+  process(srcDir, distDir, usageText, reserved, htmlClassNames) {
     const files = walk(srcDir, ['.css'], this.ignoreList).map(src => ({
       src,
       dist: path.join(distDir, path.relative(srcDir, src)),
@@ -72,6 +72,10 @@ class CssProcessor {
       for (const original of Object.keys(file.exports)) {
         counts[original] = (counts[original] ?? 0) + countRefs(original, usageText) + 1;
       }
+    }
+
+    for (const name of htmlClassNames) {
+      if (!(name in counts) && !this.isSafe(name)) counts[name] = countRefs(name, usageText);
     }
 
     for (const original of Object.keys(counts).sort((a, b) => counts[b] - counts[a])) {

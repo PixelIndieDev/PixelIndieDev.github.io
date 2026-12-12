@@ -18,7 +18,7 @@ const srcDir = path.join(__dirname, '..');
 const distDir = path.join(srcDir, 'dist');
 const ignoreList = [
   '.git', '.github', 'node_modules', 'dist', 'build', 'markdown', 'scripts',
-  'package.json', 'package-lock.json', '.gitignore', 'README.md', 'LICENSE'
+  'package.json', 'package-lock.json', '.gitignore', '.gitattributes', 'README.md', 'LICENSE'
 ];
 const targets = lightningcss.browserslistToTargets(browserslist('defaults'));
 const SAFELIST = [/^Trigger_bg_/];
@@ -60,6 +60,16 @@ function minifyJsonLd(html) {
   return html.replace(/(<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>)([\s\S]*?)(<\/script>)/gi, (m, open, body, close) => open + JSON.stringify(JSON.parse(body)) + close);
 }
 
+function collectHtmlClassNames(html) {
+  const names = new Set();
+  for (const m of html.matchAll(/(?<![\w-])class=(["'])([^"']+)\1/g)) {
+    for (const token of m[2].split(/\s+/)) {
+      if (token) names.add(token);
+    }
+  }
+  return names;
+}
+
 function collectReservedNames(html) {
   const names = new Set();
   for (const m of html.matchAll(/(?<![\w-])(?:class|id)=(["'])([^"']+)\1/g)) {
@@ -75,7 +85,7 @@ function reportLeftovers(classMap) {
   for (const m of html.matchAll(/(?<![\w-])class=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
     for (const token of (m[1] ?? m[2] ?? m[3]).split(/\s+/)) classTokens.add(token);
   }
-  const leftovers = Object.entries(classMap).filter(([original, short]) => original !== short).filter(([original]) => classTokens.has(original)|| new RegExp(`[.#'"\`]${escapeRegex(original)}(?![\\w-])`).test(js)).map(([original]) => original);
+  const leftovers = Object.entries(classMap).filter(([original, short]) => original !== short).filter(([original]) => classTokens.has(original)|| new RegExp(`(?:(?<![\\w$])\\.|[#'"\`])${escapeRegex(original)}(?![\\w-])`).test(js)).map(([original]) => original);
   if (leftovers.length) console.warn('Check these, the original name is still in the output:', leftovers.join(', '));
 }
 
@@ -100,7 +110,7 @@ function reportSizes() {
   const cyberpunkText = new CyberpunkTextInjector({ sentencesFile: path.join(__dirname, 'cyberpunkSentences.txt') });
   const cssAssets = new CssAssetReferencer(versioner, svgMinifier);
   const css = new CssProcessor({ targets, safelist: SAFELIST, ignoreList, preprocessors: [cyberpunkText, cssAssets] });
-  const classMap = css.process(srcDir, distDir, usageText, collectReservedNames(htmlText));
+  const classMap = css.process(srcDir, distDir, usageText, collectReservedNames(htmlText), collectHtmlClassNames(htmlText));
   const mangler = new ReferenceMangler(classMap);
 
   for (const src of walk(srcDir, null, ignoreList)) {
